@@ -20,6 +20,7 @@ from typing import Annotated
 
 import typer
 
+from tfm_sjekk import __version__
 from tfm_sjekk.config import Konfigurasjon, OppsettFeil, finn_oppsett
 from tfm_sjekk.feil import FilFeil
 from tfm_sjekk.ifc import les_modeller
@@ -42,8 +43,26 @@ app = typer.Typer(
 )
 
 
+def _vis_versjon(vis: bool) -> None:
+    if vis:
+        typer.echo(f"tfm-sjekk {__version__}")
+        raise typer.Exit()
+
+
 @app.callback()
-def _for_hver_kommando() -> None:
+def _for_hver_kommando(
+    _versjon: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_vis_versjon,
+            is_eager=True,
+            # Bare ASCII med vilje: toppnivåets --help skrives før callbacken
+            # under har satt konsollen til UTF-8, og «å» blir da «�».
+            help="Vis versjonen og avslutt. Ta den med i en feilmelding.",
+        ),
+    ] = False,
+) -> None:
     """Kjøres før kommandoene under."""
     _tal_konsollens_kodeside()
     _demp_ifcopenshells_opprydning()

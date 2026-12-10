@@ -115,6 +115,17 @@ def test_skrivefeil_i_kommandoen_gir_fortsatt_kommandofeil():
     assert "No such command" in uten_ansi(resultat.stdout + resultat.stderr)
 
 
+def test_versjonen_er_den_i_pyproject():
+    """Den som melder en feil skal kunne si hvilken utgave de kjørte."""
+    import tomllib
+
+    rot = Path(__file__).resolve().parent.parent
+    forventet = tomllib.loads((rot / "pyproject.toml").read_text(encoding="utf-8"))
+    resultat = kjor(["--version"])
+    assert resultat.returncode == 0
+    assert resultat.stdout.strip() == f"tfm-sjekk {forventet['project']['version']}"
+
+
 def test_standardkommando_er_rein_argumentbehandling():
     from tfm_sjekk.cli import _med_standardkommando
 
