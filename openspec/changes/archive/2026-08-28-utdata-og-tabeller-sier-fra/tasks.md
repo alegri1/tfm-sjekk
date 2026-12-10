@@ -59,9 +59,11 @@
 
 ## 6. Se på det
 
-- [ ] 6.1 Lås `funn.xlsx` med et ekte program — åpne rapporten i Excel — og kjør
+- [x] 6.1 Lås `funn.xlsx` med et ekte program — åpne rapporten i Excel — og kjør
       runden på nytt. Les det som kommer ut. Krever prosjekteieren.
-      IKKE GJORT. Låsen er prøvd med `msvcrt.locking` — samme mekanisme Excel
+      GJORT 2026-12-10, før 1.0: prøvd med rapporten åpen i Excel, og
+      prosjekteieren bekreftet at utfallet var riktig.
+      Opprinnelig notat ved arkivering: IKKE GJORT. Låsen er prøvd med `msvcrt.locking` — samme mekanisme Excel
       bruker, og utfallet er verifisert: exit 2, melding, fire uendrede filer.
       Men Excel låser på sin egen måte, og det er den låsen som betyr noe.
       Prosjekteieren valgte å arkivere uten den.
